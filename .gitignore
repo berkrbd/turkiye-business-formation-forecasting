@@ -13,3 +13,5 @@ __pycache__/
 !/data/processed/.gitkeep
 /results/*
 !/results/.gitkeep
+.idea/
+.venv/
