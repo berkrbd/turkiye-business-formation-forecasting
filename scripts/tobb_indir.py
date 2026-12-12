@@ -1,5 +1,7 @@
-"""TOBB resmi arşivindeki Excel dosyalarını indirir; Python 3 standart kütüphane yeterli."""
+"""TOBB resmi arşivindeki Excel dosyalarını indirir; Python 3.10+ ve truststore gerektirir."""
 import csv
+import ssl
+import truststore
 import re
 import time
 from html.parser import HTMLParser
@@ -11,6 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 URL = 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php'
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'raw' / 'tobb'
 OUT.mkdir(parents=True, exist_ok=True)
+TLS_CONTEXT = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
 class Links(HTMLParser):
     def __init__(self):
@@ -22,7 +25,7 @@ class Links(HTMLParser):
 
 def fetch(url):
     req = Request(url, headers={'User-Agent':'Mozilla/5.0'})
-    with urlopen(req, timeout=40) as response:
+    with urlopen(req, timeout=40, context=TLS_CONTEXT) as response:
         return response.read(), response.geturl()
 
 def normalize(href, base):
