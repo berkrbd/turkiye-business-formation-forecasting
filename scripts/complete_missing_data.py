@@ -6,11 +6,16 @@ No credentials are saved; no values are imputed.
 """
 import os
 import re
+import sys
 from getpass import getpass
 from pathlib import Path
 from zipfile import ZipFile
 
 import pandas as pd
+
+# Always show progress immediately, including in the PyCharm Run window.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(line_buffering=True)
 
 ROOT = Path(__file__).resolve().parents[1]
 TOBB = ROOT / "data/raw/tobb"
@@ -93,15 +98,38 @@ def extract(df, code):
 
 output = TCMB / "evds_missing_monthly.csv"
 local = []
+print("EVDS: checking previously downloaded files...", flush=True)
 for path in (ROOT / "data/processed/evds_monthly_candidates.csv", output):
     if path.exists():
+        print(f"Reading local file: {path.name}", flush=True)
         local.append((path.name, pd.read_csv(path, encoding="utf-8-sig")))
 api = None
 api_unavailable = False
+
+
+def request_key():
+    key = os.environ.get("EVDS_API_KEY", "").strip()
+    if key:
+        print("EVDS: using API key from environment.", flush=True)
+        return key
+    if not sys.stdin.isatty():
+        # getpass can hang in an IDE Run console without a real terminal.
+        raise SystemExit(
+            "EVDS needs an API key. Open PyCharm Terminal (not Run) and execute:\n"
+            r"  .\.venv\Scripts\python.exe -u scripts\complete_missing_data.py"
+        )
+    print("EVDS API key: paste your key and press Enter (characters hidden).", flush=True)
+    key = getpass("").strip()
+    if not key:
+        raise SystemExit("No API key entered. Existing files have not been overwritten.")
+    return key
+
+
 result = {}
 audit = []
 
 for code, (name, agg, unit) in series.items():
+    print(f"EVDS: checking {name} ({code})...", flush=True)
     best = pd.Series(index=expected, dtype=float, name=code)
     source = "unavailable"
     candidates = list(local)
@@ -118,15 +146,15 @@ for code, (name, agg, unit) in series.items():
     if best.count() < len(expected) and not api_unavailable:
         try:
             if api is None:
+                key = request_key()
+                print("EVDS: connecting to the API...", flush=True)
                 from evds import evdsAPI
-                key = os.environ.get("EVDS_API_KEY") or getpass("EVDS API key (Enter to skip): ")
-                if not key:
-                    api_unavailable = True
-                    raise ValueError("no API key supplied")
                 api = evdsAPI(key)
+                print("EVDS: API client initialized.", flush=True)
             kwargs = dict(startdate="01-01-2014", enddate="31-10-2026", frequency=5)
             if agg:
                 kwargs["aggregation_types"] = agg
+            print(f"EVDS: downloading {code}...", flush=True)
             fresh = extract(api.get_data([code], **kwargs), code)
             if fresh.count() >= best.count():
                 best, source = fresh, "EVDS API"
@@ -143,6 +171,8 @@ for code, (name, agg, unit) in series.items():
                       last=str(best.last_valid_index()) if n else ""))
     print(f"{code} {name}: {n}/{len(expected)} months")
 
+if not any(v.count() for v in result.values()):
+    raise SystemExit("No EVDS observations retrieved. Existing CSV files have not been overwritten.")
 pd.DataFrame(result, index=expected).rename_axis("month").to_csv(output, encoding="utf-8-sig")
 pd.DataFrame(audit).to_csv(TCMB / "evds_missing_audit.csv", index=False, encoding="utf-8-sig")
 print("Saved:", output)
