@@ -15,3 +15,19 @@ __pycache__/
 !/results/.gitkeep
 .idea/
 .venv/
+
+# Share only the completed source inputs and reproducible monthly outputs.
+!/data/raw/tobb/
+/data/raw/tobb/*
+!/data/raw/tobb/2013-0[6-9].xls
+!/data/raw/tobb/2013-1[0-2].xls
+!/data/raw/tcmb/
+/data/raw/tcmb/*
+!/data/raw/tcmb/evds_missing_monthly.csv
+!/data/raw/tcmb/evds_missing_audit.csv
+!/data/processed/tobb_monthly.csv
+!/data/processed/tuik_monthly.csv
+!/data/processed/tcmb_monthly.csv
+!/data/processed/master_dataset.csv
+!/data/processed/data_quality_report.csv
+!/data/processed/data_dictionary.csv
