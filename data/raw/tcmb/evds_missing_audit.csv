@@ -1,0 +1,7 @@
+﻿code,variable,unit,aggregation,source,observed,missing,first,last
+TP.GY1.N2,real_sector_confidence,index,native monthly,EVDS API,154,0,2014-01,2026-10
+TP.GY1.N2.MA,real_sector_confidence_sa,index,native monthly,EVDS API,154,0,2014-01,2026-10
+TP.KTF18,commercial_loan_interest,percent,avg,EVDS API,154,0,2014-01,2026-10
+TP.DK.USD.A.YTL,usd_try_buying,TRY/USD,avg,EVDS API,154,0,2014-01,2026-10
+TP.KKO2.IS.TOP,capacity_utilization,percent,native monthly,EVDS API,154,0,2014-01,2026-10
+TP.KKO.MA,capacity_utilization_sa,percent,native monthly,EVDS API,154,0,2014-01,2026-10

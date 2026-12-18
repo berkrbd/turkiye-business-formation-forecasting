@@ -1,0 +1,25 @@
+﻿variable,source,unit,selection_or_aggregation
+companies_founded,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+cooperatives_founded,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+companies_liquidated,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+cooperatives_liquidated,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+companies_closed,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+cooperatives_closed,TOBB,count,National monthly province table (ILLER); companies exclude cooperatives
+economic_confidence,TUIK/economic_confidence.csv,index,"{'istatistiksel gosterge': 'Ekonomik Güven Endeksi', 'mevsimsel duzeltme': 'Arındırılmamış', 'endeks-degisim': 'Endeks'}"
+consumer_confidence,TUIK/consumer_confidence.csv,index,"{'guven gostergesi': 'Tüketici güven endeksi', 'mevsimsel duzeltme': 'Arındırılmamış', 'endeks-degisim': 'Endeks'}"
+cpi,TUIK/cpi.csv,index 2025=100,"{'siniflama duzeyi': 'TÜFE', 'endeks-degisim': 'Endeks', 'temel donem/yil': '2025'}"
+inflation_mom,Derived from TUIK CPI,percent,100*(CPI/CPI_lag1-1)
+inflation_yoy,Derived from TUIK CPI,percent,100*(CPI/CPI_lag12-1)
+industrial_production,TUIK/industrial_production.csv,index 2021=100,"{'iktisadi faaliyet (nace rev2)': 'Toplam Sanayi', 'istatistiksel gosterge': 'Sanayi Üretim Endeksi', 'mevsimsel duzeltme': 'Arındırılmamış', 'temel donem/yil': '2021', 'endeks-degisim': 'Endeks', 'faaliyet grubu': 'Toplam'}"
+services_confidence,TUIK/sectoral_confidence.csv,index,"{'guven gostergesi': ['Hizmet sektörü güven endeksi'], 'mevsimsel duzeltme': 'Arındırılmamış', 'endeks-degisim': 'Endeks'}"
+retail_confidence,TUIK/sectoral_confidence.csv,index,"{'guven gostergesi': ['Perakende ticaret sektörü güven endeksi', 'Perakende ticaret güven endeksi'], 'mevsimsel duzeltme': 'Arındırılmamış', 'endeks-degisim': 'Endeks'}"
+construction_confidence,TUIK/sectoral_confidence.csv,index,"{'guven gostergesi': ['İnşaat sektörü güven endeksi'], 'mevsimsel duzeltme': 'Arındırılmamış', 'endeks-degisim': 'Endeks'}"
+unemployment_rate_sa,TUIK/unemployment.csv,percent,"{'istatistiksel gosterge': 'Temel İşgücü Göstergeleri', 'isgucu gostergeleri': ['İşsizlik Oranı (%)'], 'temel yas': '15+', 'mevsimsel duzeltme': 'Mevsim etkilerinden arındırılmış', 'cinsiyet': 'Toplam'}"
+real_sector_confidence,TCMB EVDS TP.GY1.N2,index,Native monthly
+real_sector_confidence_sa,TCMB EVDS TP.GY1.N2.MA,index,Seasonally adjusted
+commercial_loan_interest,TCMB EVDS TP.KTF18,percent,Weekly to monthly average; confirm EVDS metadata
+usd_try_buying,TCMB EVDS TP.DK.USD.A.YTL,TRY/USD,Daily to monthly average
+capacity_utilization,TCMB EVDS TP.KKO2.IS.TOP,percent,Native monthly
+capacity_utilization_sa,TCMB EVDS TP.KKO.MA,percent,Seasonally adjusted
+policy_rate,TCMB policy_rate.csv,percent,Day-weighted monthly mean of effective rate; first partial month excluded; verify series definition
+commercial_credit_volume,TCMB EVDS TP.HPBITABLO6.20,source unit (verify metadata),"Last available weekly stock in month; short coverage retained, no imputation"
