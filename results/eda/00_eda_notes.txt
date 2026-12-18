@@ -1,0 +1,6 @@
+Training: 2010-01-01 to 2025-10-01 | 190 months
+Holdout: 2025-11-01 to 2026-10-01 | 12 months
+The holdout is not used for descriptive statistics, correlation or outlier screening.
+Raw data were not changed; missing observations and flagged values were retained.
+Correlation does not establish causality. Trending levels can create spurious correlation.
+Verify release timing before using predictors; no regression or forecasting models fitted.
