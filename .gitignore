@@ -31,3 +31,10 @@ __pycache__/
 !/data/processed/master_dataset.csv
 !/data/processed/data_quality_report.csv
 !/data/processed/data_dictionary.csv
+
+# Share the reproducible EDA outputs (other generated results remain ignored).
+!/results/eda/
+/results/eda/*
+!/results/eda/*.csv
+!/results/eda/*.png
+!/results/eda/00_eda_notes.txt
