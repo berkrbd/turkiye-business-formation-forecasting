@@ -1,17 +1,19 @@
 """Recover missing TOBB months and export the four missing EVDS indicators.
 
 Run from the project terminal: python scripts/complete_missing_data.py
-Dependencies: pandas, evds. EVDS key is requested only when local data are insufficient.
+Dependencies: pandas, evds. Set API_KEY locally below if local data are insufficient.
 No credentials are saved; no values are imputed.
 """
 import os
 import re
 import sys
-from getpass import getpass
 from pathlib import Path
 from zipfile import ZipFile
 
 import pandas as pd
+
+# LOCAL ONLY: paste your key between the quotes. Never commit the filled value.
+API_KEY = ""
 
 # Always show progress immediately, including in the PyCharm Run window.
 if hasattr(sys.stdout, "reconfigure"):
@@ -108,20 +110,9 @@ api_unavailable = False
 
 
 def request_key():
-    key = os.environ.get("EVDS_API_KEY", "").strip()
-    if key:
-        print("EVDS: using API key from environment.", flush=True)
-        return key
-    if not sys.stdin.isatty():
-        # getpass can hang in an IDE Run console without a real terminal.
-        raise SystemExit(
-            "EVDS needs an API key. Open PyCharm Terminal (not Run) and execute:\n"
-            r"  .\.venv\Scripts\python.exe -u scripts\complete_missing_data.py"
-        )
-    print("EVDS API key: paste your key and press Enter (characters hidden).", flush=True)
-    key = getpass("").strip()
+    key = API_KEY.strip() or os.environ.get("EVDS_API_KEY", "").strip()
     if not key:
-        raise SystemExit("No API key entered. Existing files have not been overwritten.")
+        raise SystemExit("Enter your EVDS API key in API_KEY at the top of this script, save and run again.")
     return key
 
 
