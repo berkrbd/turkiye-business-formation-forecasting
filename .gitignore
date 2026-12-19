@@ -38,3 +38,10 @@ __pycache__/
 !/results/eda/*.csv
 !/results/eda/*.png
 !/results/eda/00_eda_notes.txt
+
+# Share the reproducible regression outputs.
+!/results/regression/
+/results/regression/*
+!/results/regression/*.csv
+!/results/regression/*.png
+!/results/regression/00_regression_notes.txt
