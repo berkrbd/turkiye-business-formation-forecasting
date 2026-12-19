@@ -1,0 +1,4 @@
+"model","MAE","RMSE","MAPE"
+"lm_log_M4_bic_step",1690.01,1867.9,17.86
+"neg_binomial_same_predictors",1642.54,1827.67,17.45
+"seasonal_naive_benchmark",813.5,1288.77,8.44
