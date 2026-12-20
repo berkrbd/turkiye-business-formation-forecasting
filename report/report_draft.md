@@ -147,11 +147,11 @@ An independent numerical cross-check of this protocol produced the following app
 | Naive | 1,502 | 1,324 | 14.25 |
 | Drift | 1,649 | 1,463 | 15.84 |
 
-SARIMA has the lowest RMSE in this holdout, while seasonal naive has the lowest MAE and MAPE. The seasonal naive forecast is therefore a strong, transparent benchmark; the SARIMA’s small RMSE advantage should be considered alongside its residual checks. Results are specific to this 12-month period and should not be interpreted as a general guarantee of future accuracy.
+Seasonal naive performs best on all three metrics in this holdout. It also has a clear interpretation: each month is forecast from the same month in the previous year. SARIMA is the strongest fitted model, but it does not beat this baseline. Holt’s linear and both Holt–Winters forecasts perform poorly here. The multiplicative Holt–Winters model produces negative forecasts for some months, which are not meaningful for a company count. Results are specific to this 12-month period and should not be interpreted as a general guarantee of future accuracy.
 
 ### 5.4 Residual diagnostics and limitations
 
-The selected SARIMA residuals are checked with residual plots, residual ACF, the Ljung–Box test at lags 12 and 24, and a Shapiro–Wilk test. In the independent numerical check, the Ljung–Box tests reject the no-autocorrelation null at both lags (p < 0.05), so the selected model leaves temporal structure unexplained. Residual normality is also not supported. Therefore, the SARIMA is not treated as a fully adequate error model even though it has the lowest holdout RMSE. These diagnostic values must be refreshed from the Base R output before final submission.
+The selected SARIMA residuals are checked with residual plots, residual ACF, the Ljung–Box test at lags 12 and 24, and a Shapiro–Wilk test. The executed R output gives Ljung–Box p-values of 0.014 at lag 12 and 0.000032 at lag 24, rejecting the no-autocorrelation null at both lags. The Shapiro–Wilk p-value is 0.00000037, so residual normality is also not supported. The selected SARIMA therefore leaves temporal structure unexplained and should not be treated as a fully adequate error model. The seasonal-naive model remains the preferred benchmark because it has the lowest holdout error on each reported metric.
 
 The seasonal decomposition is additive and descriptive; its seasonal pattern is assumed stable across years. The holdout contains only one annual cycle. The model comparison is consequently useful as a course-level evaluation, but further rolling-origin validation would be needed for a more stable performance estimate.
 
@@ -161,7 +161,7 @@ Run \`source("R/03_time_series.R")\` from the repository root in RStudio. The sc
 
 ## 6. Forecast comparison, discussion and conclusion
 
-The time-series results show that seasonal-naive and Holt–Winters forecasts provide useful benchmarks, while SARIMA slightly improves RMSE in the evaluated holdout. Seasonal naive remains best on absolute and percentage error. The selected SARIMA also has significant residual autocorrelation, which limits confidence in its specification and should be discussed alongside the accuracy table.
+The executed time-series comparison shows that seasonal naive outperforms every candidate on RMSE, MAE and MAPE for this holdout. SARIMA is the best of the fitted models, but it has significant residual autocorrelation. Holt and Holt–Winters performed poorly in this run, and multiplicative Holt–Winters produced invalid negative forecasts for some months.
 
 The project’s main research question—whether economic expectations improve forecasts relative to historical company-formation patterns—cannot be answered from the time-series models alone. It requires the regression forecast to be evaluated on the same target, origin, horizon and holdout, with predictor availability at each forecast origin checked. The regression work is in a separate open pull request; after it is reviewed and merged, compare its holdout metrics with these benchmarks before writing the final conclusion. Findings are predictive associations, not causal effects.
 
