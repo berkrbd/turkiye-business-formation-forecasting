@@ -3,7 +3,7 @@
 **IE 310 — Forecasting Methods and Applications | 2026–2027 Fall**  
 Gebze Technical University — Department of Industrial Engineering
 
-*Working report, updated 20 December 2026. Sections 1–3 reflect the collected data and executed R EDA. Section 5 contains verified Base R time-series results; the regression section and joint model comparison remain pending.*
+*Working report, updated 20 December 2026. Sections 1–3 reflect the collected data and executed R EDA. Sections 4 and 5 contain the Base R regression and time-series results; the joint model comparison remains pending.*
 
 ## 1. Introduction
 

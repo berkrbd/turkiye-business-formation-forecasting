@@ -1,0 +1,33 @@
+name: Validate time series analysis
+
+on:
+  push:
+    branches:
+      - berk/time-series-analysis
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "R/03_time_series.R"
+      - "data/processed/master_dataset.csv"
+      - ".github/workflows/time-series-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  run-time-series:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "release"
+      - name: Run analysis
+        run: Rscript -e 'source("R/03_time_series.R")'
+      - name: Save generated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: time-series-results
+          path: results/timeseries/
+          if-no-files-found: error
