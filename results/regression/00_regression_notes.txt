@@ -1,0 +1,17 @@
+REGRESYON NOTLARI (R/02_regression.R tarafindan uretildi)
+Ortak egitim orneklemi: 2011-03 - 2025-10 (176 ay)
+Holdout: 2025-11 - 2026-10 (12 ay, modele girmiyor)
+Geriye eleme sirasi: cons_conf_l1 (p = 0.915), ip_yoy_l2 (p = 0.713), log_closed_l1 (p = 0.566)
+Secilen model (VIF < 10 icinde en yuksek adjusted R2): M3_backward
+COVID dummy'si ile tekrar eleme sirasi: log_closed_l1 (p = 0.729), cons_conf_l1 (p = 0.687), econ_conf_l1 (p = 0.767), ip_yoy_l2 (p = 0.357)
+Ekonomik guven p-degeri (secilen model): COVID dummy'siz 0.002, COVID dummy'li 0.893
+COVID dummy F-testi: F = 58.43, p = 1.87e-12; adjusted R2 0.7902 -> 0.837; max VIF 5.87
+Aykiri (|rstudent|>3): 2 -> 1; Cook's D > 4/n: 10 -> 12; en buyuk Cook's D: 0.344 -> 0.085
+Genel F-testi: F(16, 159) = 57.15, p = 2.15e-57
+R2 = 0.8519; adjusted R2 = 0.837
+Ay dummy'leri birlikte F-testi: F = 4.1, p = 2.57e-05
+Poisson: residual deviance / df = 169.4; quasi-Poisson dispersiyon parametresi = 165.3 (Poisson varsayiminda ~1 beklenir) -> overdispersion var
+Yeni gozlemler: gercek degerlerin 12/12'si %95 tahmin araliginda
+Bagimli degisken: log(companies_founded). X'ler yayin gecikmesine gore 1-2 ay gecikmeli.
+commercial_credit_volume kullanilmadi (29 ay).
+Secim: VIF < 10 olan modeller icinde en yuksek adjusted R2; son 12 ay modele girmedi.
