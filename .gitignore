@@ -45,3 +45,10 @@ __pycache__/
 !/results/regression/*.csv
 !/results/regression/*.png
 !/results/regression/00_regression_notes.txt
+
+# Share the supplementary rolling forecast comparison.
+!/results/comparison/
+/results/comparison/*
+!/results/comparison/*.csv
+!/results/comparison/*.png
+!/results/comparison/00_comparison_notes.txt
