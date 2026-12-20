@@ -1,0 +1,9 @@
+Supplementary retrospective evaluation; model specifications were proposed after the original holdout results were seen.
+Both protocols use expanding training windows, a common start (2011-03), fixed regression formulas and an initial-training-only SARIMA order.
+Pre-month is the primary comparison: issue at end of t-1; TOBB through t-2; SARIMA horizon 2 in observation time; confidence/CPI lag 2, policy lag 1, labor lag 3.
+Month-end nowcast is a sensitivity check: issue at end of t; TOBB through t-1; SARIMA horizon 1; confidence/CPI/policy lag 1, labor lag 2.
+Release assumptions are approximate and retrospective data can contain revisions; this is not a real-time vintage backtest.
+Regression point forecasts use exp(log forecast), as in R/02_regression.R.
+Positive improvement in 03_expectations_increment.csv means smaller errors with confidence.
+RMSE is the primary metric; MAE and MAPE are secondary. A single reused holdout cannot establish general predictive superiority.
+Original fixed-origin time-series and original regression evaluations are retained separately.

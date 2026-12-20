@@ -1,0 +1,5 @@
+"protocol","without_confidence","with_confidence","RMSE_without","RMSE_with","RMSE_improvement_pct","MAE_improvement_pct","MAPE_improvement_pct"
+"pre_month","A_baseline","B_expectations",2927.75667933201,1883.1728649437,35.678641663167,38.3316153341264,38.9131592220767
+"pre_month","C_macro","D_combined",1421.10304410897,1428.04490540665,-0.488484021370298,0.285345783558802,0.133324486467183
+"month_end_nowcast","A_baseline","B_expectations",2893.63284653026,2035.34467039534,29.6612673983189,33.5604024473433,34.1354621357859
+"month_end_nowcast","C_macro","D_combined",1482.71979568978,1484.11374846553,-0.0940132302675757,-0.35170788121027,-0.312598278591901
